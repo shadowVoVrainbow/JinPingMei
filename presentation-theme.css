@@ -1,0 +1,186 @@
+:root {
+  --ink: #24211f;
+  --muted: #665e57;
+  --accent: #8a5a3b;
+  --accent-soft: rgba(138, 90, 59, 0.1);
+  --paper: #fffdf9;
+  --surface-alt: #f5efe8;
+  --line: #dfd6cb;
+  --shadow: 0 14px 36px rgba(36, 33, 31, 0.09);
+  --font-slide: "Noto Serif TC", "Songti TC", "PMingLiU", serif;
+}
+
+body {
+  color: var(--ink);
+  font-family: var(--font-slide);
+}
+
+/* 單張投影片卡片外觀 */
+.cover,
+.toc,
+.report>section {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow);
+}
+
+/* 封面頁樣式 */
+.cover {
+  text-align: center;
+  align-items: center;
+  background:
+    radial-gradient(circle at top right, var(--accent-soft), transparent 45%),
+    var(--paper);
+  border-top: 6px solid var(--accent);
+}
+
+.eyebrow {
+  color: var(--accent);
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+}
+
+h1 {
+  margin: 14px 0 10px;
+  font-size: clamp(2.4rem, 4.2vw, 3.5rem);
+  line-height: 1.2;
+  letter-spacing: 0.14em;
+  color: var(--ink);
+}
+
+.subtitle {
+  max-width: 36ch;
+  color: var(--muted);
+  font-size: clamp(1.1rem, 1.8vw, 1.35rem);
+  line-height: 1.5;
+}
+
+.meta {
+  margin-top: 44px;
+  padding: 16px 28px;
+  border-radius: 0px;
+  background: var(--surface-alt);
+  color: var(--muted);
+  font-size: 1rem;
+  line-height: 1.9;
+}
+
+/* 大綱頁 */
+.toc h2 {
+  margin-top: 0;
+}
+
+.toc ol {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px 28px;
+  padding-left: 1.4em;
+  font-size: 1.18rem;
+}
+
+.toc li {
+  padding: 10px 14px;
+  border-radius: 0px;
+  background: var(--surface-alt);
+}
+
+/* 簡報章節標題 */
+h2 {
+  margin: 0 0 6px;
+  padding-bottom: 10px;
+  color: var(--accent);
+  font-size: clamp(1.5rem, 2.3vw, 1.95rem);
+  line-height: 1.25;
+  border-bottom: 2px solid var(--line);
+}
+
+h3 {
+  margin: 10px 0 4px;
+  color: var(--ink);
+  font-size: 1.18rem;
+}
+
+p {
+  font-size: 1.08rem;
+}
+
+li {
+  font-size: 1.05rem;
+}
+
+li strong {
+  color: var(--accent);
+}
+
+/* 簡報重點提示框 */
+.note {
+  margin-top: auto;
+  padding: 14px 20px;
+  border-radius: 0px;
+  background: var(--surface-alt);
+  border-left: 4px solid var(--accent);
+  color: #473c34;
+  font-size: 1rem;
+}
+
+.small {
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+/* 簡報橫向／直向時間軸 */
+.timeline {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 12px;
+  margin: 8px 0;
+  padding-left: 0;
+  border-left: none;
+}
+
+.timeline article {
+  margin: 0;
+  padding: 14px 14px 16px;
+  border-radius: 0px;
+  background: var(--surface-alt);
+  border-top: 3px solid var(--accent);
+}
+
+.timeline article::before {
+  display: none;
+}
+
+.year {
+  margin-bottom: 6px;
+  color: var(--accent);
+  font-size: 1.02rem;
+  font-weight: 700;
+}
+
+.timeline p {
+  font-size: 0.94rem;
+  line-height: 1.5;
+}
+
+/* 頁尾說明 */
+footer {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+@media (max-width: 820px) {
+
+  .toc ol,
+  .timeline {
+    grid-template-columns: 1fr;
+  }
+
+  .meta {
+    margin-top: 28px;
+    width: 100%;
+  }
+}
